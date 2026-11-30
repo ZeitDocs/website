@@ -34,6 +34,12 @@ The level name and description appear on top, in the position, size and text
 colour the admin chose. On an image, a semi-transparent overlay can sit behind the
 text to keep it readable.
 
+A level can also be shown as a **marking strip**: a slim 32px strip with the
+level name in capitals, for example **CONFIDENTIAL**, and no description. Any
+banner or strip can carry an **icon** before the level name and a **pattern**
+behind the text, such as stripes or a watermark of the level name. See
+[Classification marking](/docs/classify/banner-studio/#classification-marking).
+
 A level can also have **no banner**. The byline dot still shows the level.
 
 Space admins design banners for their space's levels in
@@ -43,7 +49,8 @@ design them for [global templates](/docs/classify/global-templates/).
 ## Banner size
 
 The banner's height is a **space-wide** setting with four options. All image and
-colour banners in the space use the same size. Space admins set this in
+colour banners in the space use the same size. A level shown as a marking strip
+is the exception: it is always 32px tall, whatever the size. Space admins set this in
 [Space Settings → Header image size](/docs/classify/space-settings/#header-image-size).
 
 | Size | Height | Choose it when |
@@ -92,6 +99,7 @@ Classify works to keep them readable for page readers:
 - **At Auto size**, nothing shrinks. The description is shown at its configured size, up to roughly 1,200 characters.
 - The banner also re-fits when the browser window is resized, so the text stays readable in a narrow window as well as a wide one.
 - **Line breaks** typed in a level's description are kept, so a description can run over several lines. Blank lines at the start and end are ignored.
+- **Right-aligned text** uses the width to the left of its position, so a long description wraps across the banner. Before version 2.13.0, right-aligned text placed with the previous banner editor was squeezed against the right edge and wrapped after every word or two. Those banners look different, and easier to read, since that update.
 
 Admins set the text size for each classification level in the
 [Banner Studio](/docs/classify/banner-studio/#text-size-and-colour). The studio
