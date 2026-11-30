@@ -9,7 +9,8 @@ Space Access Control decides **which spaces are allowed to use classification at
 all**. It is a site-wide policy that overrides everything else — if a space is
 blocked here, no one (not even a space admin) can classify pages there.
 
-You reach it from **Classification Templates → Manage access**.
+You reach it from **Apps → Classification**: on the **Templates** tab, select
+**Manage access** at the bottom of the list.
 
 <figure>
   <img src="/assets/screenshots/classify/05-space-access-control.png" alt="The Classify Space Access Control screen showing the All spaces, Allowed spaces, and Blocked spaces modes with a space picker." />
@@ -47,6 +48,17 @@ Spaces you have already saved to the policy stay in it even if they are missing
 from an incomplete list, so saving again will not accidentally unblock (or
 un-allow) them.
 :::
+
+### If the space list does not load
+
+If the picker cannot load the spaces, the message tells you why. The same
+messages appear in [Apply to Spaces](/docs/classify/global-templates/#if-the-space-list-does-not-load).
+
+| Message | What to do |
+|---|---|
+| *You need the Confluence Administrator permission to use Manage access.* | Your account does not have the Confluence Administrator permission. Ask a Confluence administrator to grant it. |
+| *Confluence did not respond while your permissions were checked.* | A temporary problem on the Confluence side. Try again in a moment. |
+| *Could not load the list of spaces. Please reload.* | Any other error. Reload the page. |
 
 ## What "blocked" means for users
 

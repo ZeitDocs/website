@@ -77,6 +77,52 @@ smaller or simpler image.
 
 **Replace** chooses a different image. **Remove** clears it.
 
+## Classification marking
+
+The **Classification marking** panel, at the top of the right-hand column, turns
+a banner into a clear marking. It has three settings, and each one is optional.
+
+### Layout
+
+| Layout | What page readers see |
+|---|---|
+| **Banner** *(default)* | The full banner with the level name and description. |
+| **Marking strip** | A slim 32px strip with the level name in capitals, for example **CONFIDENTIAL**. The description is not shown. |
+
+A marking strip is the same height at every banner size, so the space's
+[banner size](/docs/classify/page-banner/#banner-size) does not change it. While a
+level is a strip, the studio replaces the size cards with a note. The space's
+banner size still applies to its other levels.
+
+The name is centred on the strip. Choose a [text position](#text-position) on the
+left or right to move it there.
+
+### Icon
+
+An icon shown before the level name: **Shield**, **Lock**, **Eye**, **Globe**,
+**Warning**, **Team** or **Approved**. Icons follow the text colour. You cannot
+upload your own icon.
+
+### Pattern
+
+A pattern drawn over the background, behind the text: **Stripes**,
+**Cross-hatch**, **Dots**, **Grid** or **Watermark**. The watermark repeats the
+level name across the banner. On a marking strip it runs flat, so the words stay
+readable.
+
+The pattern is part of the [contrast check](#contrast): the ratio is measured for
+text that sits on a pattern mark, the worst case. A pattern can turn a passing
+contrast into a failing one. When that happens, try **Dark text** or a lighter
+pattern.
+
+<figure>
+  <img src="/assets/screenshots/classify/18-banner-studio-marking.png" alt="The Banner Studio showing a Confidential level as an orange marking strip with a lock icon and the word CONFIDENTIAL repeated as a watermark, with the Classification marking panel on the right set to Marking strip, the Lock icon and the Watermark pattern." />
+  <figcaption>A marking strip with the Lock icon and the Watermark pattern. The size cards are replaced by a note, because a strip has one height.</figcaption>
+</figure>
+
+Choosing **Banner**, no icon and **None** again returns the level to exactly how it
+was before.
+
 ## Text
 
 The right-hand panels control the level name and description on the banner.
@@ -135,7 +181,8 @@ same component that draws the banner for page readers.
 
 ### Choosing the banner size
 
-Click a size card to preview the banner at that size. What happens on **Apply**
+Click a size card to preview the banner at that size. The size cards are not
+shown while the level is a [marking strip](#layout), which has one fixed height. What happens on **Apply**
 depends on where you opened the studio:
 
 | Opened from | Clicking a size card |
@@ -162,7 +209,7 @@ unless you change it here."*
 
 Two older cases have their own behaviour:
 
-- **Text inside the image.** In the first version of Classify, the level name and description were painted into the header image. The studio shows *"Text is part of the image"* and holds back the text, position, overlay and contrast controls, because that text cannot be changed. Choose a new background to convert the level to live text.
+- **Text inside the image.** In the first version of Classify, the level name and description were painted into the header image. The studio shows *"Text is part of the image"* and holds back the classification marking, text, position, overlay and contrast controls, because that text cannot be changed. Choose a new background to convert the level to live text.
 - **A custom dragged position.** A text position dragged in the previous editor is kept and shown as **Custom (previous editor)**. It stays until you choose one of the nine positions.
 
 ## Related
