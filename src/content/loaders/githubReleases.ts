@@ -68,6 +68,23 @@ export function githubReleasesLoader(): Loader {
           const id = `${product.slug}/${release.tag_name}`;
           const bodyMarkdown = release.body?.trim() || '_No release notes provided._';
 
+          // Date the release by its tagged commit, not by when the GitHub Release
+          // was published: releases are sometimes created after the fact (e.g. a
+          // backfill), and published_at would then show the wrong day.
+          let date = release.published_at ?? release.created_at;
+          try {
+            const res = await fetch(
+              `https://api.github.com/repos/${product.repo}/commits/${encodeURIComponent(release.tag_name)}`,
+              { headers },
+            );
+            if (res.ok) {
+              const commit = (await res.json()) as { commit?: { committer?: { date?: string } } };
+              date = commit.commit?.committer?.date ?? date;
+            }
+          } catch {
+            // Keep the published date.
+          }
+
           const data = await parseData({
             id,
             data: {
@@ -75,7 +92,7 @@ export function githubReleasesLoader(): Loader {
               productName: product.name,
               tag: release.tag_name,
               name: release.name?.trim() || release.tag_name,
-              date: release.published_at ?? release.created_at,
+              date,
               prerelease: release.prerelease,
               url: release.html_url,
               html: await marked.parse(bodyMarkdown),
