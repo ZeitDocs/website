@@ -43,10 +43,6 @@ const dateFormat = new Intl.DateTimeFormat('en-GB', {
             <time datetime={release.data.date}>
               {dateFormat.format(new Date(release.data.date))}
             </time>
-            {' · '}
-            <a href={release.data.url} target="_blank" rel="noopener noreferrer">
-              View on GitHub
-            </a>
           </p>
           <Fragment set:html={release.data.html} />
         </section>
